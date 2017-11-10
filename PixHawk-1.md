@@ -1,1 +1,0 @@
-Information related to PixHawk 1. 
