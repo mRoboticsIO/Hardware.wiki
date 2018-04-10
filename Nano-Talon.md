@@ -19,3 +19,9 @@ b) The channel assignments in you RC handheld must be as following:
 `CH4->RUDER->Normal Direction`
 
 `CH5->FLIGHT-MODES->Reversed Direction`
+
+c) Perform RC calibration thru GCS:
+[http://ardupilot.org/plane/docs/common-radio-control-calibration.html](http://ardupilot.org/plane/docs/common-radio-control-calibration.html)
+
+d) Perform ESC calibration
+[http://ardupilot.org/plane/docs/guide-esc-calibration.html](http://ardupilot.org/plane/docs/guide-esc-calibration.html)
