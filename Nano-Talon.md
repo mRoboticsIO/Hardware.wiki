@@ -2,9 +2,10 @@ I'm still working here...
 
 ### Quick guide for mRo Nano Talon RC setup (Arduplane)
 
-a) The X2.1 autopilot installed in your mRo Nano Talon supports de following RC
-inputs: PPMSum , SBUS, Spektrum/DSM
-Depending on your receiver please refer in the below link for RC inputs in the pinout
+1. The X2.1 autopilot installed in your mRo Nano Talon supports de following RC inputs: PPMSum, SBUS, Spektrum/DSM.
+
+Depending on your receiver please refer to the below link for RC inputs in the pinout
 diagram :
 https://github.com/mRoboticsIO/Hardware/wiki/X2.1
-b) The channel assignments in you RC hand held must be as following:
+
+2. The channel assignments in you RC hand held must be as following:
