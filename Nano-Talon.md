@@ -10,15 +10,11 @@ https://github.com/mRoboticsIO/Hardware/wiki/X2.1
 
 b) The channel assignments in you RC handheld must be as following:
 
-`CH1->AILERON->Normal Direction`
-
-`CH2->ELAVATOR->Reversed Direction`
-
-`CH3->THROTTLE->Normal Direction`
-
-`CH4->RUDER->Normal Direction`
-
-`CH5->FLIGHT-MODES->Reversed Direction`
+	 CH1->AILERON->Normal Direction
+	 CH2->ELAVATOR->Reversed Direction
+	 CH3->THROTTLE->Normal Direction
+	 CH4->RUDER->Normal Direction
+	 CH5->FLIGHT-MODES->Reversed Direction
 
 c) Perform RC calibration thru GCS:
 
