@@ -11,4 +11,5 @@ https://github.com/mRoboticsIO/Hardware/wiki/X2.1
 b) The channel assignments in you RC handheld must be as following:
 
 `CH1->AILERON->Normal Direction`
+
 `CH2->ELAVATOR->Inverted Direction`
