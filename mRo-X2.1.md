@@ -285,8 +285,8 @@ For those using Ardupilot stack, Mission Planner will load FMUv3 and after booti
 If during the firmware upload process via Mission Planner you get the following error "Error uploading firmware": 
 ![](https://github.com/mRoboticsIO/Hardware/blob/master/X2.1/Wiki_Files/bl_update/x2.1_mp_error.jpg)
 
-Then your Mission Planner is corrupted. You must desinstall it via Windows Uninstaller, also, as an extra caution remove the folder "C:/Program Files (x86)/Mission Planner" and reinstall Mission Planner via this file: [MissionPlanner-latest.msi](http://firmware.ardupilot.org/Tools/MissionPlanner/MissionPlanner-latest.msi). 
+Then your Mission Planner is corrupted. You must remove Mission Planner via Windows Uninstaller, and also, as an extra caution remove the folder "C:/Program Files (x86)/Mission Planner" and reinstall Mission Planner via this file: [MissionPlanner-latest.msi](http://firmware.ardupilot.org/Tools/MissionPlanner/MissionPlanner-latest.msi). 
 
-After the freash installation the problem should be gone, otherwise check your connections very carefully. 
+After you are done with fresh installation the problem should be gone, otherwise check your connections very carefully. 
 
 Enjoy! 
