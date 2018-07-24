@@ -206,10 +206,10 @@ You can use ArduPilot [Mission Planner](http://ardupilot.org/planner/) or PX4 [Q
 
 ## 7. PX4 & ArduPilot BOOTLOADER "ISSUE"
 
-	**IMPORTANT!** 
-	You are not required to follow this steps if you purchased your X2.1 after July 23, 2018. Why? Because Mission 		Planner has been updated and now the original X2.1 bootloader works on QGroundControl and Mission Planner like the rest of 	the Autopilots, so there is no need to change the bootloader to either match QGC or MP. =)  
+**IMPORTANT!** 
+>You are not required to follow this steps if you purchased your X2.1 after July 23, 2018. After this date all units come out with the latest Bootloader. Why?  Because Mission 		Planner has been updated and now the original X2.1 bootloader works in Mission Planner like the rest of 	the Autopilots, so there is no need to change the bootloader to either match QGC or MP. =)  
 
-*Also, If you are not sure you have the correct bootloader on your board and you want to be able to go back and forward between PX4/ArduPilot stacks, then please follow these simple steps:* 
+### If you are not sure you have the correct bootloader on your board and you want verify it then please follow these simple steps: 
 
 1. Download and install the latest version of [QGroundControl](https://docs.qgroundcontrol.com/en/getting_started/download_and_install.html), plug your X2.1 via USB to your computer and run QGC.
 
@@ -218,7 +218,7 @@ You can use ArduPilot [Mission Planner](http://ardupilot.org/planner/) or PX4 [Q
 
 ![Good to go! ](https://github.com/mRoboticsIO/Hardware/blob/master/X2.1/Wiki_Files/bl_update/01_good_BL.png)
 
-	If your QGC says "Found Device: AUAV X2.1 FMU V2" then you are good to go (please refer to the picture above), you don't need to update anything. Maybe you already did it when you wanted to load PX4 stack before. In case you have issues using Mission Planner please read below, you might require to remove and reinstall Mission Planner to fix the problem.
+If your QGC says "Found Device: AUAV X2.1 FMU V2" then you are good to go (please refer to the picture above), you don't need to update anything. Maybe you already did it when you wanted to load PX4 stack before. In case you have issues using Mission Planner please read below, you might require to remove and reinstall Mission Planner to fix the problem.
 
 In case you get "Found Device: PX4 FMU V2" then you have the old/wrong bootloader, just must continue to step #3 (refer to the picture below). 
 
@@ -250,7 +250,7 @@ Now follow the normal QGC uploading process and choose "Custom firmware file" an
 
 ![](https://github.com/mRoboticsIO/Hardware/blob/master/X2.1/Wiki_Files/bl_update/06_load_custom.png)
 
-	Go back to step #5 to verify "bl_update" is now there. 
+Go back to step #5 to verify "bl_update" is now there. 
 
 
 7. Grab any SD card compatible with X2.1 (or use the one included). Insert the SD Card in your PC and delete all the files (Not needed but it simplifies the process": 
@@ -262,8 +262,8 @@ Now follow the normal QGC uploading process and choose "Custom firmware file" an
 
 ![](https://github.com/mRoboticsIO/Hardware/blob/master/X2.1/Wiki_Files/bl_update/08_sd_card_bl_files.png)
 
-	***NOTE!***
-	Make sure the file "auavx2v1_bl_fix.bin" and the folder "etc" are not inside any other folder, the files must be in the root of the SD Card. 
+***NOTE!***
+>Make sure the file "auavx2v1_bl_fix.bin" and the folder "etc" are not inside any other folder, the files must be in the root of the SD Card. 
 
 
 9. Unplug your X2.1 from any power source and insert the SD CARD which the freshly added files (Make sure to the remove the SD card from your computer safely. Don't be a savage!). 
@@ -278,42 +278,15 @@ If you are an advanced user you can do this faster and verify if the update actu
 
 ![](https://github.com/mRoboticsIO/Hardware/blob/master/X2.1/Wiki_Files/bl_update/advanced_bl.png)
 
-
-
-
-Background: Mostly all Autopilots that are compatible with PX4 or ArduPilot share the same bootloader, the only tiny difference is a single byte used as Board ID stored somewhere in the bootloader memory. This byte is used by PX4 & Ardupilot to identify the board but is rather used differently. 
-
-PX4 uses the Board ID to download a "precompiled" firmware specific to your board (ie. FMUV2/PixHawk1, PixRacer, PixHawk Mini, X2.1, etc). 
-
-ArduPilot on the other hand just uses the BoardID via Mission Planner to download the right generation of code (PX4v2 (PixHawk1 Rev2 STM32 Chip with limited memory Issue), PX4v3 (PixHawk 1 Rev3 STM32 chip, PixHawk Mini, etc)  or PX4v4 (PixRacer, etc). 
-
-After the firmware is loaded, ArduPilot reads and detects all the sensors onboard to determine which board "is". 
-
-[Note that this information above was simplified and might not be completely accurate]. 
-
-By default, X2.1 is shipped with a bootloader that only works with Mission Planner/Ardupilot. 
-
-If you want to use it with PX4 and your board doesn't have the right bootloader (ID), which can be seen during firmware update when the board is recognized as FMUv2 instead of X2.1.
-
-Then, in this case, you must update the BootLoader using [BL_Update_X21.zip](https://github.com/mRoboticsIO/Hardware/blob/master/X2.1/Bootloaders/BL_Update_X21.zip). If this correction is not carried out your compass direction will be wrong and the secondary IMU will not be detected.
-
-The update steps are:
-
-1. Download and extract [BL_Update_X21.zip](https://github.com/mRoboticsIO/Hardware/blob/master/X2.1/Bootloaders/BL_Update_X21.zip).
-2. Find the folder BL_Update_X21. This contains a bin file and a subfolder named /etc containing a rc.txt file.
-3. Copy these files to your micro SD card root directory and insert it into the mRo x2.1.
-4. Power on the mRo x2.1 and wait for it to boot, after the BootLoader is updated the X2.1 will restart once and erase the files from the SD card. You are done.
-
-After the update, the bootloader will have the Board ID properly set for X2.1 which will make it only compatible with PX4, but will no longer work on Mission Planner because is not able to recognize the ID set for X2.1 and therefore is unable to pick the right ArduPilot firmware generation. 
-
-The update required to solve this issue on Mission Planner has been already coded, but it has not been released yet (as per Nov 23, 2017).
-
-If you already have the proper bootloader with X2.1 board ID set and you want to go back and use ArduPilot, an alternative to load ArduPilot is via QgroundControl and switch back to Mission Planner after the firmware is uploaded or you can stay with QGroundControl (which in my opinion is looking very good). 
-
-**Stock BootLoader** 
+## 8. ArduPilot & Mission Planner FAQ 
  
-For those using the default bootloader, Mission Planner will load FMUv3 and after booting, Ardupilot will recognize it as a PixHawk Mini (because x2.1 has the same sensors). The only last fix required after loading ArduPilot is to change the param BRD_TYPE to "20" (BRD_TYPE=20) to set the right orientation (which is 90 degrees off, unless you want to mount it sideways). 
+For those using Ardupilot stack, Mission Planner will load FMUv3 and after booting, Ardupilot will recognize it as a PixHawk Mini (because x2.1 has the same sensors). The only last fix required after loading ArduPilot is to change the param BRD_TYPE to "20" (BRD_TYPE=20) to set the right orientation (which is 90 degrees off, unless you want to mount it sideways). 
 
+If during the firmware upload process via Mission Planner you get the following error "Error uploading firmware": 
+![](https://github.com/mRoboticsIO/Hardware/blob/master/X2.1/Wiki_Files/bl_update/x2.1_mp_error.jpg)
 
+Then your Mission Planner is corrupted. You must desinstall it via Windows Uninstaller, also, as an extra caution remove the folder "C:/Program Files (x86)/Mission Planner" and reinstall Mission Planner via this file: [MissionPlanner-latest.msi](http://firmware.ardupilot.org/Tools/MissionPlanner/MissionPlanner-latest.msi). 
+
+After the freash installation the problem should be gone, otherwise check your connections very carefully. 
 
 Enjoy! 
